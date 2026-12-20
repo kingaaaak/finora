@@ -9,7 +9,7 @@ import type {
   Transaction,
   TransactionType
 } from '../types/Transaction'
-
+import { useTransactions } from '../context/TransactionContext'
 type TransactionFormProps = {
   type: TransactionType
   onClose: () => void
@@ -19,7 +19,7 @@ function TransactionForm({
   type,
   onClose
 }: TransactionFormProps) {
-
+  const { addTransaction } = useTransactions()
   const [title, setTitle] = useState('')
   const [amount, setAmount] = useState('')
   const [category, setCategory] = useState('')
@@ -80,9 +80,14 @@ function TransactionForm({
       notes: notes.trim()
     }
 
-    console.log(transaction)
+    const success = addTransaction(transaction)
 
-    onClose()
+    if (!success) {
+      setError('Insufficient available funds.')
+      return
+    }
+
+onClose()
   }
 
   const inputStyle =

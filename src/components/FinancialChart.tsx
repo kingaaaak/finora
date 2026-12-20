@@ -9,13 +9,33 @@ import {
   ResponsiveContainer
 } from 'recharts'
 
-const data = [
-  { name: 'Income', amount: 8000, color: '#258E77' },
-  { name: 'Expenses', amount: 3000, color: '#DB827B' },
-  { name: 'Savings', amount: 500, color: '#7196C9' }
-]
+import { useTransactions } from '../context/TransactionContext'
 
 function FinancialChart() {
+  const {
+    totalIncome,
+    totalExpenses,
+    savings
+  } = useTransactions()
+
+  const data = [
+    {
+      name: 'Income',
+      amount: totalIncome,
+      color: '#258E77'
+    },
+    {
+      name: 'Expenses',
+      amount: totalExpenses,
+      color: '#DB827B'
+    },
+    {
+      name: 'Savings',
+      amount: savings,
+      color: '#7196C9'
+    }
+  ]
+
   return (
     <div className="bg-[#D6D6D6] rounded-2xl p-6">
       <h2 className="text-xl font-semibold mb-4">

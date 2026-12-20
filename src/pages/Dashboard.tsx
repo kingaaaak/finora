@@ -13,15 +13,17 @@ import TransactionForm from '../components/TransactionForm'
 import Modal from '../components/Modal'
 
 import type { TransactionType } from '../types/Transaction'
-
+import { useTransactions } from '../context/TransactionContext'
 function Dashboard() {
 
   const [modalType, setModalType] =
     useState<TransactionType | null>(null)
 
-  const totalBalance = 5000
-  const savings = 500
-  const availableBalance = totalBalance - savings
+  const {
+  totalBalance,
+  savings,
+  availableBalance
+} = useTransactions()
 
   return (
     <div className="space-y-8">
